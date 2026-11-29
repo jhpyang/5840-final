@@ -1,0 +1,9 @@
+market_segment_proxy,skill_evidence_status,n,salary_mean,salary_median
+Non_Tech_title_proxy,mention_only_candidate,56,230945.42857142858,224250.0
+Non_Tech_title_proxy,mention_or_preferred_candidate,40,246935.0,235750.0
+Non_Tech_title_proxy,not_detected,755,212282.27337748345,209500.0
+Non_Tech_title_proxy,requirement_candidate,128,233640.328125,216250.0
+Tech_Data_title_proxy,mention_only_candidate,83,297823.813253012,293200.0
+Tech_Data_title_proxy,mention_or_preferred_candidate,59,291580.9322033898,279000.0
+Tech_Data_title_proxy,not_detected,212,280019.8466981132,274500.0
+Tech_Data_title_proxy,requirement_candidate,349,278388.276504298,269350.0

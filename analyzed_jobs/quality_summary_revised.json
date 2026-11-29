@@ -1,0 +1,33 @@
+{
+  "total_jobs": 4446,
+  "jobs_full_description_gt500": 4446,
+  "location_status": {
+    "likely_us": 2098,
+    "likely_non_us": 1296,
+    "unknown": 976,
+    "mixed_locations": 76
+  },
+  "salary_source": {
+    "none_or_ambiguous": 2464,
+    "description_annual_usd": 1053,
+    "ashby_structured_annual_usd": 929
+  },
+  "greenhouse_text_single_range": 984,
+  "greenhouse_text_multiple_ranges_ambiguous": 148,
+  "us_salary_candidates": 1682,
+  "us_salary_by_source": {
+    "ashby": 928,
+    "greenhouse": 754
+  },
+  "us_salary_by_market_proxy": {
+    "Non_Tech_title_proxy": 979,
+    "Tech_Data_title_proxy": 703
+  },
+  "us_salary_skill_status": {
+    "not_detected": 967,
+    "requirement_candidate": 477,
+    "mention_only_candidate": 139,
+    "mention_or_preferred_candidate": 99
+  },
+  "description": "These counts are unvalidated heuristic candidate counts, NOT a final estimate of salary premiums. Geographic identifiers, salary context and skills require human quality checks."
+}

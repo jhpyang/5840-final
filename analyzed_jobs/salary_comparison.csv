@@ -1,0 +1,7 @@
+market_segment_proxy,potential_skill_mention,count,mean,median
+Non_Tech_title_proxy,False,755,212282.27,209500.0
+Non_Tech_title_proxy,True,224,235340.65,218200.0
+Overall,False,967,227132.7,223050.0
+Overall,True,715,268246.81,260000.0
+Tech_Data_title_proxy,False,212,280019.85,274500.0
+Tech_Data_title_proxy,True,491,283258.98,276000.0

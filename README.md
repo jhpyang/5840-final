@@ -1,22 +1,47 @@
-# AEM 5840 岗位分析项目交接
+# Technical skill mentions and advertised salaries
 
-## 研究问题
-在所选雇主的招聘广告中，提到编程、数据工程或 AI 相关技能的岗位，其公布的薪资区间中点是否更高？按职位名称划分技术/数据岗与其他岗位后，差异还有多大？随包的一页英文提案记录了项目范围。
+This AEM 5840 project examines how advertised salary ranges differ between postings that mention technical skills and those without a detected mention. It compares all sampled roles and then repeats the comparison within technical/data roles and other roles.
 
-## 在新环境复现
-在解压目录打开终端，按顺序运行下列命令。数据为 2026-11-03 的固定快照，分析无需 API 密钥。
-~~~bash
+## Reproduce the analysis
+
+The November 3, 2026 snapshot contains 4,446 postings from 22 Ashby and Greenhouse employer boards. Run these commands from the repository root.
+
+```bash
 python -m pip install -r requirements.txt
 python analyze_full_job_market.py --input jobs_full_descriptions.csv.gz --output analyzed_jobs
 python compare_salaries.py
-~~~
+```
 
-原始招聘表和全量派生表以 .csv.gz 无损压缩保存，可用 pandas.read_csv 直接读取。重跑脚本会在 analyzed_jobs 中生成未压缩的全量派生表。
+The raw snapshot and the full enriched table use gzip compression. pandas reads both directly. Rerunning the first script also produces an uncompressed enriched CSV.
 
-## 读结果
-先看 analyzed_jobs/salary_comparison.csv，count 是岗位数，mean 和 median 是广告薪资区间中点的均值和中位数（美元/年）。True 包括所有命中技能规则的岗位。False 表示规则未命中。salary_exploration_unvalidated.csv 进一步区分要求、偏好或普通提及。board_coverage_revised.csv 给出各招聘板覆盖情况。
+## Read the results
 
-原始数据 4,446 条，其中 1,982 条识别出候选年薪，1,682 条同时符合美国地点规则。总体两组中位数相差 36,950 美元，技术/数据岗内仅相差 1,500 美元，其他岗位内相差 8,700 美元。技能命中组有 491/715 属于技术/数据岗，未命中组只有 212/967。岗位构成可能解释部分总体差异。
+The analysis identified 1,982 postings with candidate annual salary ranges. Of those, 1,682 also matched the U.S. location rules. Salary is the midpoint of each posting's advertised range in dollars per year. The table shows the median of those midpoints.
 
-## 下一步
-打开 analyzed_jobs/manual_validation_sample.csv，对照 description、location 和 salary_evidence，填写 manual_us_location、manual_salary_valid、manual_skill_label 和 review_notes。优先检查薪资是否为年基本工资、多地区薪档是否混用，以及技能词是否仅出现在公司或产品介绍中。当前脚本不会自动读取手工标注；根据核查结果修订规则并重跑，或明确记录人工排除条件。终稿应说明样本来自所选雇主，薪资是广告区间中点，技能与薪资的关联不能作因果解释。
+| Role group | Skill detected | No skill detected | Difference |
+| --- | ---: | ---: | ---: |
+| All roles | $260,000 (715) | $223,050 (967) | $36,950 |
+| Technical/data | $276,000 (491) | $274,500 (212) | $1,500 |
+| Other | $218,200 (224) | $209,500 (755) | $8,700 |
+
+Technical/data roles account for 491 of the 715 postings with a skill match and 212 of the 967 without one. This difference in role mix may explain part of the overall salary gap. The employer sample and automated labels limit the conclusions to descriptive associations.
+
+See `analyzed_jobs/salary_comparison.csv` for means, medians and counts. The detailed comparison distinguishes requirement, preference and other keyword matches. The board coverage table reports how many postings from each board enter the analysis.
+
+## Validate the labels
+
+Open `analyzed_jobs/manual_validation_sample.csv`. Compare the location, job description and salary evidence with the automated labels. Record judgments in `manual_us_location`, `manual_salary_valid`, `manual_skill_label` and `review_notes`. Check base pay, location-specific ranges and skill terms used only in employer or product descriptions. The scripts do not yet incorporate manual decisions.
+
+## AEM 5840 requirements and current status
+
+The course Project Instructions (steps 2 and 3, AI tools policy) set a 50% ceiling on code sourced from generative AI. Each AI-assisted line needs a citation. The first line of each task uses `#AI- Used ChatGPT to ...`, followed by `#AI` on subsequent lines for the same task. The instructor also asks students to understand the code and rewrite it using syntax discussed in class.
+
+| Requirement | Repository status |
+| --- | --- |
+| Real data collected through an API or web scraping, at least 1,000 rows, five variables and one categorical variable | The fixed snapshot contains 4,446 rows and 23 columns, including employer board and department. The proposal links both APIs. The current scripts begin with the collected CSV. |
+| At most 50% of the code sourced from generative AI | Both Python scripts are AI-sourced reference implementations. Counting both in full yields 100% for the current scripts. The citations document that origin. A submission meeting the cap requires substantive code independently developed by the team. |
+| Use classroom coding techniques and at least two libraries new to the class | Verify library choices against the course modules. Review the regular-expression parsing, NumPy selection and grouped sampling against the syntax taught in class. |
+| One Jupyter notebook with analysis, visualizations, interpretation, limitations and a final-cell summary of up to 500 words | The repository currently contains scripts and tables. The notebook, visualizations and team-written summary are pending. |
+| Presentation slides (PDF) and a 7–10 minute video (MP4) | Pending. All team members must participate, explain the analysis and demonstrate the code live. |
+
+The course prohibits AI assistance in choosing the topic or drafting the proposal and project summary. It permits proofreading for grammar, spelling and clarity. The proposal file archived here is an AI-generated draft. The team should use its own original proposal for submission and write the notebook summary independently.

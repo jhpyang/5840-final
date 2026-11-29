@@ -92,10 +92,46 @@ def main():
     df.to_csv(out/'all_jobs_enriched.csv',index=False,encoding='utf-8-sig')  #AI- Used ChatGPT to export CSV results through pathlib paths.
     use=df[df.us_location_confidence.eq('likely_us')&df.annual_salary_midpoint_usd.notna()].copy()  #AI- Used ChatGPT to copy the filtered DataFrame for the salary sample.
     use.to_csv(out/'us_salary_candidates.csv',index=False,encoding='utf-8-sig')  #AI- Used ChatGPT to export the salary sample through a pathlib path.
-    coverage=df.groupby(['source','board'],dropna=False).agg(jobs=('job_id','size'),likely_us=('us_location_confidence',lambda x:(x=='likely_us').sum()),salary_candidate=('annual_salary_midpoint_usd','count'),us_salary_candidate=('annual_salary_midpoint_usd',lambda x:0),skill_mentions=('potential_skill_mention','sum')).reset_index()  #AI- Used ChatGPT to compute grouped coverage with named aggregation, lambdas and row iteration.
-    coverage['us_salary_candidate']=[int(((df.source==r.source)&(df.board==r.board)&df.us_location_confidence.eq('likely_us')&df.annual_salary_midpoint_usd.notna()).sum()) for r in coverage.itertuples()]  #AI
+    coverage_rows = []
+    for source in df['source'].unique():
+        if pd.isna(source):  #AI- Used ChatGPT to retain missing source values in coverage totals.
+            source_jobs = df[df['source'].isna()]  #AI
+        else:
+            source_jobs = df[df['source'] == source]
+
+        for board in source_jobs['board'].unique():
+            if pd.isna(board):  #AI- Used ChatGPT to retain missing board values in coverage totals.
+                board_jobs = source_jobs[source_jobs['board'].isna()]  #AI
+            else:
+                board_jobs = source_jobs[source_jobs['board'] == board]
+
+            us_jobs = board_jobs[board_jobs['us_location_confidence'] == 'likely_us']
+            salary_jobs = board_jobs[board_jobs['annual_salary_midpoint_usd'].notna()]
+            us_salary_jobs = us_jobs[us_jobs['annual_salary_midpoint_usd'].notna()]
+            coverage_rows.append((
+                source, board, len(board_jobs), len(us_jobs), len(salary_jobs),
+                len(us_salary_jobs), board_jobs['potential_skill_mention'].sum(),
+            ))
+
+    coverage = pd.DataFrame(coverage_rows, columns=[
+        'source', 'board', 'jobs', 'likely_us', 'salary_candidate',
+        'us_salary_candidate', 'skill_mentions',
+    ])
+    coverage = coverage.sort_values(['source', 'board'])
     coverage.to_csv(out/'board_coverage_revised.csv',index=False)  #AI- Used ChatGPT to export board coverage through a pathlib path.
-    comparison=use.groupby(['market_segment_proxy','skill_evidence_status'],dropna=False).agg(n=('job_id','size'),salary_mean=('annual_salary_midpoint_usd','mean'),salary_median=('annual_salary_midpoint_usd','median')).reset_index()  #AI- Used ChatGPT to compute role and skill comparisons with named groupby aggregation.
+
+    comparison_rows = []
+    for role in use['market_segment_proxy'].unique():
+        role_jobs = use[use['market_segment_proxy'] == role]
+        for status in role_jobs['skill_evidence_status'].unique():
+            skill_jobs = role_jobs[role_jobs['skill_evidence_status'] == status]
+            salary = skill_jobs['annual_salary_midpoint_usd']
+            comparison_rows.append((role, status, len(skill_jobs), salary.mean(), salary.median()))
+
+    comparison = pd.DataFrame(comparison_rows, columns=[
+        'market_segment_proxy', 'skill_evidence_status', 'n', 'salary_mean', 'salary_median',
+    ])
+    comparison = comparison.sort_values(['market_segment_proxy', 'skill_evidence_status'])
     comparison.to_csv(out/'salary_exploration_unvalidated.csv',index=False)  #AI- Used ChatGPT to export the comparison through a pathlib path.
     # Sample up to 100 postings across location, salary and skill groups for human review.
     df['audit_group']=df.us_location_confidence+' / '+df.salary_source+' / '+df.skill_evidence_status

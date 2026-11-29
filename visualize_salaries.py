@@ -1,7 +1,6 @@
-"""Create two presentation figures and an interactive salary comparison."""
+"""Create two presentation figures from the salary comparison table."""
 import matplotlib.pyplot as plt
 import pandas as pd
-import plotly.graph_objects as go
 
 salary = pd.read_csv('analyzed_jobs/salary_comparison.csv')
 groups = ['Overall', 'Tech_Data_title_proxy', 'Non_Tech_title_proxy']
@@ -46,37 +45,3 @@ for row, share in enumerate(shares):
     ax.text((1 + share) / 2, row, f'{1 - share:.0%}', color=ink, ha='center', va='center')
 fig.savefig('figures/role_composition.png', dpi=180)
 plt.close(fig)
-
-chart = go.Figure()
-for table, label, color in zip([detected, undetected], cohorts, [blue, '#8299BB']):
-    chart.add_trace(go.Bar(
-        x=labels, y=table['median'].tolist(), name=label, marker_color=color,
-        customdata=table['count'].tolist(),  #AI- Used ChatGPT to show the posting count in each interactive hover label.
-        hovertemplate='%{x}<br>$%{y:,.0f} per year<br>%{customdata:,} postings',
-    ))
-#AI- Used ChatGPT to configure metric and role selections for the interactive chart.
-buttons = []  #AI
-for metric in ['median', 'mean']:  #AI
-    for scope, indexes in [('All groups', [0, 1, 2]), *zip(labels, [[0], [1], [2]])]:  #AI
-        x_labels = [labels[index] for index in indexes]  #AI
-        buttons.append({  #AI
-            'label': f'{metric.title()} · {scope}', 'method': 'update',  #AI
-            'args': [  #AI
-                {  #AI
-                    'x': [x_labels, x_labels],  #AI
-                    'y': [detected[metric].iloc[indexes].tolist(), undetected[metric].iloc[indexes].tolist()],  #AI
-                    'customdata': [detected['count'].iloc[indexes].tolist(), undetected['count'].iloc[indexes].tolist()],  #AI
-                },  #AI
-                {'yaxis.title.text': f'{metric.title()} advertised salary (USD per year)'},  #AI
-            ],  #AI
-        })  #AI
-chart.update_layout(
-    title='Advertised Salaries by Role and Skill Mention',
-    yaxis_title='Median advertised salary (USD per year)',
-    yaxis_tickprefix='$', yaxis_tickformat=',.0f', yaxis_range=[0, 320000],
-    barmode='group', template='plotly_white',
-    legend=dict(orientation='h', y=-.20),
-    margin=dict(t=130, b=115),
-    updatemenus=[dict(buttons=buttons, x=0, xanchor='left', y=1.15, yanchor='bottom')],  #AI- Used ChatGPT to add a dropdown for the role and metric selections.
-)
-chart.write_html('figures/interactive_salary.html', include_plotlyjs=True)

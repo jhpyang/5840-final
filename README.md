@@ -30,8 +30,6 @@ The comparison covers postings from selected employers with identifiable pay ran
 
 ![Role composition by skill mention](figures/role_composition.png)
 
-[Download the interactive salary comparison](https://github.com/jhpyang/5840-final/raw/refs/heads/main/figures/interactive_salary.html) and open it in a browser. Use the dropdown to switch between the mean and median or explore one role group. Hover over a bar to see the salary and posting count.
-
 ## Project files
 
 | File | Contents |

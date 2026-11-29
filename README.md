@@ -34,13 +34,19 @@ Open `analyzed_jobs/manual_validation_sample.csv`. Compare the location, job des
 
 ## AEM 5840 requirements and current status
 
-The course Project Instructions (steps 2 and 3, AI tools policy) set a 50% ceiling on code sourced from generative AI. Each AI-assisted line needs a citation. The first line of each task uses `#AI- Used ChatGPT to ...`, followed by `#AI` on subsequent lines for the same task. The instructor also asks students to understand the code and rewrite it using syntax discussed in class.
+The course Project Instructions set a 50% ceiling on code sourced from generative AI. The instructor's clarification to the student permits AI assistance with techniques taught in class when the student understands the implementation. Cite AI assistance with techniques outside that scope. Each cited task starts with `#AI- Used ChatGPT to ...`, followed by `#AI` on subsequent lines for the same task.
+
+| Classroom material reviewed | Examples in the repository |
+| --- | --- |
+| M3 Lists, Tuples, Dictionary and Strings, and M4 Functions | Basic functions, loops, conditionals, dictionaries, string operations and simple arithmetic. |
+| M5 Pandas and IMDb, and M6 APIs and Web Scraping | CSV reads and writes, compressed input, DataFrame construction, boolean filtering, missing-value checks, direct means and medians, frequency counts and concatenation. |
+| Techniques outside the examples reviewed | Regex captures and contextual matching, command-line and path handling, NumPy conditional selection, named groupby aggregation, grouped sampling with `apply` and `lambda`, and JSON output. Lines that combine familiar operations with an advanced technique retain a citation. |
 
 | Requirement | Repository status |
 | --- | --- |
 | Real data collected through an API or web scraping, at least 1,000 rows, five variables and one categorical variable | The fixed snapshot contains 4,446 rows and 23 columns, including employer board and department. The proposal links both APIs. The current scripts begin with the collected CSV. |
-| At most 50% of the code sourced from generative AI | Both Python scripts are AI-sourced reference implementations. Counting both in full yields 100% for the current scripts. The citations document that origin. A submission meeting the cap requires substantive code independently developed by the team. |
-| Use classroom coding techniques and at least two libraries new to the class | Verify library choices against the course modules. Review the regular-expression parsing, NumPy selection and grouped sampling against the syntax taught in class. |
+| At most 50% of the code sourced from generative AI | The classroom-scope review flags 86 of 116 substantive source lines (about 74%). This is a working count for the two scripts using physical source lines and excluding blank lines, standalone comments and docstrings. Recalculate using the final notebook and the instructor’s counting method. |
+| Use classroom coding techniques and at least two libraries new to the class | The M5 Pandas notebook imports NumPy. Check the full course materials before counting any library toward the two-library requirement. The citations identify techniques that were absent from the reviewed examples. |
 | One Jupyter notebook with analysis, visualizations, interpretation, limitations and a final-cell summary of up to 500 words | The repository currently contains scripts and tables. The notebook, visualizations and team-written summary are pending. |
 | Presentation slides (PDF) and a 7–10 minute video (MP4) | Pending. All team members must participate, explain the analysis and demonstrate the code live. |
 

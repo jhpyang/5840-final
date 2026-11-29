@@ -24,6 +24,14 @@ The workflow uses structured pay fields where available and extracts a single id
 
 The comparison covers postings from selected employers with identifiable pay ranges. Keyword matches can capture employer descriptions as well as job qualifications, and pay differences may also reflect employer, location, or seniority. The results describe advertised pay across the sampled postings.
 
+## Figures
+
+![Median advertised salary gap by role group](figures/salary_gap.png)
+
+![Role composition by skill mention](figures/role_composition.png)
+
+[Download the interactive salary comparison](https://github.com/jhpyang/5840-final/raw/refs/heads/main/figures/interactive_salary.html) and open it in a browser. Use the dropdown to switch between the mean and median or explore one role group. Hover over a bar to see the salary and posting count.
+
 ## Project files
 
 | File | Contents |
@@ -42,4 +50,5 @@ Run the following commands from the repository root. The analysis uses the saved
 python -m pip install -r requirements.txt
 python analyze_full_job_market.py --input jobs_full_descriptions.csv.gz --output analyzed_jobs
 python compare_salaries.py
+python visualize_salaries.py
 ```

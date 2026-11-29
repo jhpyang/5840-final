@@ -2,47 +2,58 @@
 
 AEM 5840 · Job posting analysis
 
-**How does advertised pay differ between job postings that mention technical skills and those with no detected mention?** Across the sampled U.S. postings, the median advertised salary midpoint was $36,950 higher for postings with a detected skill mention. Within technical and data roles, the gap narrowed to $1,500. Within other roles, it was $8,700.
+This project examines how employers describe technical skills in job advertisements and how advertised pay differs between postings with and without a detected skill mention. It compares pay across the full sample and within two groups defined by job title.
+
+**The median advertised salary gap was $36,950 across all sampled roles, $1,500 within technical and data roles, and $8,700 within other roles.** Technical and data roles made up 69% of postings with a detected skill mention and 22% of postings without one.
+
+## Data and sample
+
+The November 3, 2026 snapshot contains 4,446 job postings from 19 employer boards represented in the dataset. The records include job titles, employer boards, departments, locations, full descriptions, posting links, and pay fields where available. The project uses public job board data from two sources. [Ashby Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) · [Greenhouse Job Board API](https://developers.greenhouse.io/job-board.html)
+
+| Platform | Employer boards | Postings | Candidate annual pay ranges | U.S. salary sample |
+| --- | ---: | ---: | ---: | ---: |
+| Ashby | 7 | 1,378 | 998 | 928 |
+| Greenhouse | 12 | 3,068 | 984 | 754 |
+| **Total** | **19** | **4,446** | **1,982** | **1,682** |
+
+## Analysis
+
+1. Deduplicate postings by platform, employer board, and posting ID. Use location text to identify likely U.S. postings.
+2. Take the annual USD range from structured pay fields when available. Otherwise, extract a single candidate annual range from the description. Calculate the midpoint of each retained range.
+3. Search descriptions for programming, data engineering, machine learning, and generative AI terms. Use job titles to group postings into technical and data roles or other roles.
+4. Compare salary midpoints between postings with and without a detected skill mention, overall and within each role group.
 
 ## Results
 
-Each posting's salary is measured as the midpoint of its advertised annual range in USD. The table reports the median of those midpoints, with the number of postings in parentheses.
+Salary figures are in USD per year. Each median summarizes the advertised salary midpoints in its group.
 
-| Role group | Skill mention detected | No skill mention detected | Median difference |
+| Role group | Skill mention detected | No skill mention detected | Median gap |
 | --- | ---: | ---: | ---: |
-| All roles | $260,000 (715) | $223,050 (967) | +$36,950 |
-| Technical and data roles | $276,000 (491) | $274,500 (212) | +$1,500 |
-| Other roles | $218,200 (224) | $209,500 (755) | +$8,700 |
-
-Technical and data roles made up 69% of postings with a detected skill mention and 22% of postings without one. The smaller gaps within both role groups suggest that the mix of roles may explain part of the overall difference.
-
-## Data and analysis
-
-The November 3, 2026 snapshot contains 4,446 postings from 22 employer job boards on Ashby and Greenhouse. The analysis identified 1,982 candidate annual salary ranges. Of those, 1,682 also met the U.S. location rules and entered the salary comparison. [Ashby Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) · [Greenhouse Job Board API](https://developers.greenhouse.io/job-board.html)
-
-The workflow uses structured pay fields where available and extracts a single identifiable annual range from the description otherwise. It searches posting descriptions for programming, data engineering, machine learning, and generative AI terms, then uses job titles to separate technical and data roles from other roles.
-
-The comparison covers postings from selected employers with identifiable pay ranges. Keyword matches can capture employer descriptions as well as job qualifications, and pay differences may also reflect employer, location, or seniority. The results describe advertised pay across the sampled postings.
-
-## Figures
+| All roles | $260,000 (715 postings) | $223,050 (967 postings) | +$36,950 |
+| Technical and data roles | $276,000 (491 postings) | $274,500 (212 postings) | +$1,500 |
+| Other roles | $218,200 (224 postings) | $209,500 (755 postings) | +$8,700 |
 
 ![Median advertised salary gap by role group](figures/salary_gap.png)
 
+Both within-group gaps are smaller than the overall gap. Technical and data roles also have the higher median in each skill-mention category, so the overall comparison brings together groups with different pay levels and different role mixes.
+
 ![Role composition by skill mention](figures/role_composition.png)
+
+Of the 715 postings with a detected skill mention, 491 were technical and data roles. Of the 967 postings without a detected mention, 212 were technical and data roles. For a recruiting team benchmarking advertised pay, role-specific comparisons give more relevant reference points than a single figure pooled across the sample.
 
 ## Project files
 
 | File | Contents |
 | --- | --- |
-| [Salary comparison](analyzed_jobs/salary_comparison.csv) | Counts, means, and medians for the overall sample and both role groups |
-| [Detailed salary comparison](analyzed_jobs/salary_exploration_unvalidated.csv) | Pay statistics by role group and type of skill evidence |
-| [Employer board coverage](analyzed_jobs/board_coverage_revised.csv) | Posting and salary sample counts by employer board |
-| [Review sample](analyzed_jobs/manual_validation_sample.csv) | Posting descriptions and extracted evidence for checking location, salary, and skill labels |
-| [Raw snapshot](jobs_full_descriptions.csv.gz) | Original job posting records |
+| [Raw snapshot](jobs_full_descriptions.csv.gz) | Job postings collected from Ashby and Greenhouse |
+| [Salary comparison](analyzed_jobs/salary_comparison.csv) | Posting counts, mean salary midpoints, and median salary midpoints |
+| [Detailed skill comparison](analyzed_jobs/salary_exploration_unvalidated.csv) | Salary statistics by role group and type of skill evidence |
+| [Employer board coverage](analyzed_jobs/board_coverage_revised.csv) | Posting counts and salary sample sizes by board |
+| [Review sample](analyzed_jobs/manual_validation_sample.csv) | Sampled posting descriptions with extracted location, salary, and skill evidence |
 
 ## Reproduce the results
 
-Run the following commands from the repository root. The analysis uses the saved snapshot and runs offline.
+Run from the repository root. The scripts use the saved snapshot and write the result tables to `analyzed_jobs/` and the two figures to `figures/`.
 
 ```bash
 python -m pip install -r requirements.txt
